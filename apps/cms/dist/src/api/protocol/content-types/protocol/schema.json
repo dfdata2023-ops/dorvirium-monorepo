@@ -1,0 +1,90 @@
+{
+    "kind": "collectionType",
+    "collectionName": "protocols",
+    "info": {
+        "singularName": "protocol",
+        "pluralName": "protocols",
+        "displayName": "Протоколы"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "title",
+            "required": true
+        },
+        "code": {
+            "type": "string"
+        },
+        "purpose": {
+            "type": "enumeration",
+            "enum": [
+                "сдерживание",
+                "умиротворение",
+                "наблюдение",
+                "запрет"
+            ]
+        },
+        "risk": {
+            "type": "integer",
+            "min": 1,
+            "max": 5
+        },
+        "steps": {
+            "type": "json"
+        },
+        "tools_needed": {
+            "type": "json"
+        },
+        "applicable_classes": {
+            "type": "json"
+        },
+        "notes": {
+            "type": "text"
+        },
+        "epohi_desyatiletiya": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::era.era",
+            "inversedBy": "protokolies"
+        },
+        "hroniki_1840_2025s": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::event.event",
+            "mappedBy": "protokolies"
+        },
+        "lokacziis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::location.location",
+            "mappedBy": "protokolies"
+        },
+        "predmeties": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::object.object",
+            "mappedBy": "protokolies"
+        },
+        "oni": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::oni.oni",
+            "inversedBy": "protokolies"
+        },
+        "personies": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::persony.persony",
+            "mappedBy": "protokolies"
+        }
+    }
+}

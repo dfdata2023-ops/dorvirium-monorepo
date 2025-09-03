@@ -1,0 +1,154 @@
+{
+    "kind": "collectionType",
+    "collectionName": "objects",
+    "info": {
+        "singularName": "object",
+        "pluralName": "objects",
+        "displayName": "Предметы"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "title",
+            "required": true
+        },
+        "code": {
+            "type": "string"
+        },
+        "ostatus": {
+            "type": "enumeration",
+            "enum": [
+                "В рабочем состоянии",
+                "Не функционирует",
+                "Запечатан",
+                "Уничтожен",
+                "Утерян"
+            ]
+        },
+        "risk_level": {
+            "type": "enumeration",
+            "enum": [
+                "низкий",
+                "средний",
+                "высокий",
+                "запрещенный"
+            ]
+        },
+        "description": {
+            "type": "richtext"
+        },
+        "origin_notes": {
+            "type": "richtext"
+        },
+        "gallery": {
+            "type": "media",
+            "multiple": true,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "found_at_date": {
+            "type": "date",
+            "default": "1845-09-02"
+        },
+        "material": {
+            "type": "string"
+        },
+        "weight": {
+            "type": "integer"
+        },
+        "dimensions": {
+            "type": "json"
+        },
+        "arhivnye_korobkis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::archive-box.archive-box",
+            "mappedBy": "predmeties"
+        },
+        "snies": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::dream.dream",
+            "mappedBy": "predmeties"
+        },
+        "tehnologiis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::technology.technology",
+            "inversedBy": "predmeties"
+        },
+        "stolknoveniyas": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::encounter.encounter",
+            "mappedBy": "predmeties"
+        },
+        "epohi_desyatiletiya": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::era.era",
+            "inversedBy": "predmeties"
+        },
+        "hroniki_1840_2025s": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::event.event",
+            "mappedBy": "predmeties"
+        },
+        "kategorii_predmetov": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::object-category.object-category",
+            "inversedBy": "predmeties"
+        },
+        "istoriis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::story.story",
+            "inversedBy": "predmeties"
+        },
+        "lokacziis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::location.location",
+            "mappedBy": "predmeties"
+        },
+        "tags": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::tag.tag",
+            "inversedBy": "predmeties"
+        },
+        "onis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::oni.oni",
+            "inversedBy": "predmeties"
+        },
+        "protokolies": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::protocol.protocol",
+            "inversedBy": "predmeties"
+        },
+        "ritualies": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::ritual.ritual",
+            "inversedBy": "predmeties"
+        }
+    }
+}

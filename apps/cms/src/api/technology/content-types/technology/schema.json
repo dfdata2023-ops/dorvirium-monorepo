@@ -1,0 +1,100 @@
+{
+  "kind": "collectionType",
+  "collectionName": "technologies",
+  "info": {
+    "singularName": "technology",
+    "pluralName": "technologies",
+    "displayName": "Технологии"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "code": {
+      "type": "string"
+    },
+    "year_from": {
+      "type": "integer"
+    },
+    "year_to": {
+      "type": "integer"
+    },
+    "specs": {
+      "type": "component",
+      "component": "tech.technology-specs",
+      "repeatable": false
+    },
+    "gallery": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "notes": {
+      "type": "text"
+    },
+    "snies": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::dream.dream",
+      "mappedBy": "tehnologii"
+    },
+    "kategorii_tehnologij": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::technology-category.technology-category",
+      "inversedBy": "tehnologiis"
+    },
+    "epohi_desyatiletiya": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::era.era",
+      "inversedBy": "tehnologiis"
+    },
+    "istoriis": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::story.story",
+      "mappedBy": "tehnologiis"
+    },
+    "predmeties": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::object.object",
+      "mappedBy": "tehnologiis"
+    },
+    "fragmenty_video_audios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::fragment.fragment",
+      "mappedBy": "tehnologii"
+    },
+    "stolknoveniyas": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::encounter.encounter",
+      "mappedBy": "tehnologiis"
+    },
+    "glossarij_institutas": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::lexicon.lexicon",
+      "mappedBy": "tehnologiis"
+    }
+  }
+}

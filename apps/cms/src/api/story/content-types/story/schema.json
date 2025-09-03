@@ -1,0 +1,112 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stories",
+  "info": {
+    "singularName": "story",
+    "pluralName": "stories",
+    "displayName": "Истории"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "code": {
+      "type": "string"
+    },
+    "arhivnye_korobkis": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::archive-box.archive-box",
+      "mappedBy": "istoriis"
+    },
+    "snies": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::dream.dream",
+      "mappedBy": "istorii"
+    },
+    "tehnologiis": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::technology.technology",
+      "inversedBy": "istoriis"
+    },
+    "stolknoveniyas": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::encounter.encounter",
+      "mappedBy": "istoriis"
+    },
+    "epohi_desyatiletiya": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::era.era",
+      "inversedBy": "istoriis"
+    },
+    "hroniki_1840_2025s": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::event.event",
+      "mappedBy": "istoriis"
+    },
+    "fakulteties": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::faculty.faculty",
+      "mappedBy": "istoriis"
+    },
+    "fragmenty_video_audios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::fragment.fragment",
+      "mappedBy": "istorii"
+    },
+    "glossarij_institutas": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::lexicon.lexicon",
+      "mappedBy": "istoriis"
+    },
+    "lokacziis": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::location.location",
+      "mappedBy": "istoriis"
+    },
+    "predmeties": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::object.object",
+      "mappedBy": "istoriis"
+    },
+    "onis": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::oni.oni",
+      "mappedBy": "istoriis"
+    },
+    "personies": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::persony.persony",
+      "mappedBy": "istoriis"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "istoriis"
+    }
+  }
+}

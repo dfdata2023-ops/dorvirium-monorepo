@@ -1,0 +1,116 @@
+{
+    "kind": "collectionType",
+    "collectionName": "events",
+    "info": {
+        "singularName": "event",
+        "pluralName": "events",
+        "displayName": "Хроники (1840–2025)"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "title",
+            "required": true
+        },
+        "date": {
+            "type": "date"
+        },
+        "era_hint": {
+            "type": "string"
+        },
+        "description": {
+            "type": "blocks"
+        },
+        "severity": {
+            "type": "integer",
+            "default": 1,
+            "min": 1,
+            "max": 10
+        },
+        "cover": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "stolknoveniyas": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::encounter.encounter",
+            "mappedBy": "hroniki_1840_2025"
+        },
+        "epohi_desyatiletiya": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::era.era",
+            "inversedBy": "hroniki_1840_2025s"
+        },
+        "lokaczii": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::location.location",
+            "inversedBy": "hroniki_1840_2025s"
+        },
+        "personies": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::persony.persony",
+            "inversedBy": "hroniki_1840_2025s"
+        },
+        "istoriis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::story.story",
+            "inversedBy": "hroniki_1840_2025s"
+        },
+        "predmeties": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::object.object",
+            "inversedBy": "hroniki_1840_2025s"
+        },
+        "fakulteties": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::faculty.faculty",
+            "inversedBy": "hroniki_1840_2025s"
+        },
+        "tags": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::tag.tag",
+            "inversedBy": "hroniki_1840_2025s"
+        },
+        "onis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::oni.oni",
+            "inversedBy": "hroniki_1840_2025s"
+        },
+        "protokolies": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::protocol.protocol",
+            "inversedBy": "hroniki_1840_2025s"
+        },
+        "fragmenty_video_audios": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::fragment.fragment",
+            "inversedBy": "hroniki_1840_2025s"
+        }
+    }
+}

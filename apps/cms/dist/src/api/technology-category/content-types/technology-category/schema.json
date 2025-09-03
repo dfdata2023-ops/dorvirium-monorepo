@@ -1,0 +1,44 @@
+{
+    "kind": "collectionType",
+    "collectionName": "technology_categories",
+    "info": {
+        "singularName": "technology-category",
+        "pluralName": "technology-categories",
+        "displayName": "Категории технологий"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "title",
+            "required": true
+        },
+        "description": {
+            "type": "text"
+        },
+        "cover": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "tehnologiis": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::technology.technology",
+            "mappedBy": "kategorii_tehnologij"
+        }
+    }
+}

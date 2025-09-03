@@ -1,0 +1,266 @@
+{
+    "kind": "collectionType",
+    "collectionName": "onis",
+    "info": {
+        "singularName": "oni",
+        "pluralName": "onis",
+        "displayName": "Они"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "title",
+            "required": true
+        },
+        "code": {
+            "type": "string"
+        },
+        "class": {
+            "type": "enumeration",
+            "enum": [
+                "Эхо-формы",
+                "Пороговые",
+                "Пустотные",
+                "Зеркальники",
+                "Роевые",
+                "Носители",
+                "Сращённые",
+                "Теневые",
+                "Водные",
+                "Стекольные",
+                "Железные",
+                "Сшивальщики",
+                "Палимпсесты",
+                "Сторожа",
+                "Симулякры",
+                "Возвратники",
+                "Гулевые",
+                "Счётчики"
+            ]
+        },
+        "threat_level": {
+            "type": "enumeration",
+            "enum": [
+                "I",
+                "II",
+                "III",
+                "IV",
+                "V"
+            ]
+        },
+        "affinity": {
+            "type": "enumeration",
+            "enum": [
+                "Туман",
+                "Смог",
+                "Сырость",
+                "Инейный холод",
+                "Застарелый воздух",
+                "Сквозняк",
+                "Пыльная взвесь",
+                "Полная темнота",
+                "Мерцание лампы",
+                "Контровый свет",
+                "Ультрафиолет",
+                "Натриевый свет",
+                "Лунный свет",
+                "Сумерки",
+                "Строб",
+                "Силуэты",
+                "Гнетущая тишина",
+                "Низкий гул",
+                "Звон в ушах",
+                "Шёпоты за стеной",
+                "Обратная речь",
+                "Метроном",
+                "Дальний хор",
+                "Радиошум",
+                "Узкий коридор",
+                "Лестничный пролёт",
+                "Порог",
+                "Лифтовая шахта",
+                "Служебный тоннель",
+                "Пустая палата",
+                "Котельная",
+                "Т-образная развилка",
+                "Подтёки труб",
+                "Сточные решётки",
+                "Застойная лужа",
+                "Конденсат на стекле",
+                "Дождь в помещении",
+                "Запотевшее зеркало",
+                "Берег реки",
+                "Сырая прачечная",
+                "Треснувшее стекло",
+                "Зеркальная стена",
+                "Железная пыль",
+                "Цветение ржавчины",
+                "Цепи",
+                "Гнездо проводов",
+                "Решётчатое окно",
+                "Серебристые разводы",
+                "Свечение кинескопа",
+                "Снег телевизора",
+                "Искровой разряд",
+                "Статическое поле",
+                "Отключение питания",
+                "Щёлканье реле",
+                "Мигающий маяк",
+                "Гул трансформатора",
+                "Солнцестояние",
+                "Пересменка",
+                "Комендантский час",
+                "Колокольный перезвон",
+                "Оторванная страница календаря",
+                "Плесневой цвет",
+                "Моль",
+                "Комья волос",
+                "Ящик с зубами",
+                "Латексные перчатки",
+                "Банки с образцами",
+                "Марля с пятнами",
+                "Мокрая ткань",
+                "Пустые кровати",
+                "Детские игрушки",
+                "Школьный коридор",
+                "Заброшенная платформа",
+                "Зал ожидания",
+                "Пустая очередь",
+                "Запах шкафа",
+                "Три тихих стука"
+            ]
+        },
+        "description": {
+            "type": "richtext"
+        },
+        "phenomena": {
+            "type": "json"
+        },
+        "weaknesses": {
+            "type": "json"
+        },
+        "signs": {
+            "type": "json"
+        },
+        "soundscape": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "cover": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "gallery": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "notes": {
+            "type": "text"
+        },
+        "arhivnye_korobkis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::archive-box.archive-box",
+            "mappedBy": "onis"
+        },
+        "stolknoveniyas": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::encounter.encounter",
+            "mappedBy": "oni"
+        },
+        "epohi_desyatiletiya": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::era.era",
+            "inversedBy": "onis"
+        },
+        "hroniki_1840_2025s": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::event.event",
+            "mappedBy": "onis"
+        },
+        "fragmenty_video_audios": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::fragment.fragment",
+            "mappedBy": "onis"
+        },
+        "lokacziis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::location.location",
+            "mappedBy": "onis"
+        },
+        "predmeties": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::object.object",
+            "mappedBy": "onis"
+        },
+        "istoriis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::story.story",
+            "inversedBy": "onis"
+        },
+        "snies": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::dream.dream",
+            "mappedBy": "onis"
+        },
+        "personies": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::persony.persony",
+            "inversedBy": "onis"
+        },
+        "tags": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::tag.tag",
+            "inversedBy": "onis"
+        },
+        "protokolies": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::protocol.protocol",
+            "mappedBy": "oni"
+        },
+        "ritualies": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::ritual.ritual",
+            "inversedBy": "onis"
+        }
+    }
+}

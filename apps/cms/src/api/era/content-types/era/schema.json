@@ -1,0 +1,87 @@
+{
+  "kind": "collectionType",
+  "collectionName": "eras",
+  "info": {
+    "singularName": "era",
+    "pluralName": "eras",
+    "displayName": "Эпохи/десятилетия"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "year_from": {
+      "type": "integer",
+      "min": 1500
+    },
+    "year_to": {
+      "type": "integer",
+      "min": 1500
+    },
+    "film_profile": {
+      "type": "json"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "snies": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::dream.dream",
+      "mappedBy": "epohi_desyatiletiya"
+    },
+    "tehnologiis": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::technology.technology",
+      "mappedBy": "epohi_desyatiletiya"
+    },
+    "istoriis": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::story.story",
+      "mappedBy": "epohi_desyatiletiya"
+    },
+    "predmeties": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::object.object",
+      "mappedBy": "epohi_desyatiletiya"
+    },
+    "personies": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::persony.persony",
+      "mappedBy": "epohi_desyatiletiya"
+    },
+    "onis": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::oni.oni",
+      "mappedBy": "epohi_desyatiletiya"
+    },
+    "protokolies": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::protocol.protocol",
+      "mappedBy": "epohi_desyatiletiya"
+    },
+    "hroniki_1840_2025s": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::event.event",
+      "mappedBy": "epohi_desyatiletiya"
+    }
+  }
+}

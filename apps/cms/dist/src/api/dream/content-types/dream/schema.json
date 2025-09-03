@@ -1,0 +1,139 @@
+{
+    "kind": "collectionType",
+    "collectionName": "dreams",
+    "info": {
+        "singularName": "dream",
+        "pluralName": "dreams",
+        "displayName": "Сны"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "title",
+            "required": true
+        },
+        "code": {
+            "type": "string",
+            "unique": true
+        },
+        "body": {
+            "type": "blocks"
+        },
+        "generated_by": {
+            "type": "enumeration",
+            "enum": [
+                "Сновидец",
+                "Работник института",
+                "Сущность",
+                "Неопределено"
+            ]
+        },
+        "cover": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "images": {
+            "type": "media",
+            "multiple": true,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "arhivnye_korobkis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::archive-box.archive-box",
+            "mappedBy": "snies"
+        },
+        "kategorii_snov": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::dream-category.dream-category",
+            "inversedBy": "snies"
+        },
+        "epohi_desyatiletiya": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::era.era",
+            "inversedBy": "snies"
+        },
+        "tehnologii": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::technology.technology",
+            "inversedBy": "snies"
+        },
+        "istorii": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::story.story",
+            "inversedBy": "snies"
+        },
+        "personies": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::persony.persony",
+            "inversedBy": "snies"
+        },
+        "lokacziis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::location.location",
+            "inversedBy": "snies"
+        },
+        "predmeties": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::object.object",
+            "inversedBy": "snies"
+        },
+        "fakulteties": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::faculty.faculty",
+            "inversedBy": "snies"
+        },
+        "fragmenty_video_audios": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::fragment.fragment",
+            "mappedBy": "sny"
+        },
+        "stolknoveniyas": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::encounter.encounter",
+            "inversedBy": "snies"
+        },
+        "onis": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::oni.oni",
+            "inversedBy": "snies"
+        },
+        "tags": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::tag.tag",
+            "inversedBy": "snies"
+        }
+    }
+}

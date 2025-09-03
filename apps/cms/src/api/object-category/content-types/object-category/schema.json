@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "object_categories",
+  "info": {
+    "singularName": "object-category",
+    "pluralName": "object-categories",
+    "displayName": "Категории предметов"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "predmeties": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::object.object",
+      "mappedBy": "kategorii_predmetov"
+    }
+  }
+}

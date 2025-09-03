@@ -1,0 +1,142 @@
+{
+  "kind": "collectionType",
+  "collectionName": "locations",
+  "info": {
+    "singularName": "location",
+    "pluralName": "locations",
+    "displayName": "Локации"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "институт",
+        "здание",
+        "сектор",
+        "коридор",
+        "комната",
+        "город",
+        "сон",
+        "вне института",
+        "не установлена"
+      ]
+    },
+    "map_ref": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "photos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "latitude": {
+      "type": "string"
+    },
+    "longitude": {
+      "type": "string"
+    },
+    "geometry": {
+      "type": "json"
+    },
+    "floor": {
+      "type": "integer"
+    },
+    "risk_level": {
+      "type": "enumeration",
+      "enum": [
+        "низкий",
+        "средний",
+        "высокий",
+        "экстремальный"
+      ]
+    },
+    "snies": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::dream.dream",
+      "mappedBy": "lokacziis"
+    },
+    "stolknoveniyas": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::encounter.encounter",
+      "mappedBy": "lokaczii"
+    },
+    "hroniki_1840_2025s": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::event.event",
+      "mappedBy": "lokaczii"
+    },
+    "fakulteties": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::faculty.faculty",
+      "mappedBy": "lokacziis"
+    },
+    "fragmenty_video_audios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::fragment.fragment",
+      "mappedBy": "lokaczii"
+    },
+    "istoriis": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::story.story",
+      "inversedBy": "lokacziis"
+    },
+    "personies": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::persony.persony",
+      "inversedBy": "lokacziis"
+    },
+    "onis": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::oni.oni",
+      "inversedBy": "lokacziis"
+    },
+    "ritualies": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::ritual.ritual",
+      "inversedBy": "lokacziis"
+    },
+    "protokolies": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::protocol.protocol",
+      "inversedBy": "lokacziis"
+    },
+    "predmeties": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::object.object",
+      "inversedBy": "lokacziis"
+    }
+  }
+}
